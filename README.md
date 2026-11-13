@@ -22,6 +22,7 @@ Production-style: `npm run build && npm start` → http://localhost:3001
 | `build` / `start` | Compile both; API serves the built UI |
 | `db:generate` | Generate a migration from `server/src/db/schema.ts` |
 | `db:migrate` | Apply migrations to `server/data/workouts.db` |
+| `db:seed` | Add the starter exercise library (36 no-equipment moves) to the database; safe to re-run, existing names are skipped |
 
 ## Pages
 
