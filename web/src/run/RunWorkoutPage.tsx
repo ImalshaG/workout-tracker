@@ -10,6 +10,7 @@ import { NotFound } from '../components/NotFound';
 import { Check, ListChecks, PartyPopper, Pause, Play, RotateCcw, SkipBack, SkipForward, Square, Volume2, VolumeX } from 'lucide-react';
 import { Badge, Button, buttonClass, Card, EmptyState, IconButton, LoadError, PageHeader, StatusLine } from '../components/ui';
 import { streakStats } from '../progress/streaks';
+import { GetReady } from './GetReady';
 import { ProgressRing } from './ProgressRing';
 import { formatShortDuration } from '../time';
 import { usePageTitle } from '../usePageTitle';
@@ -71,7 +72,7 @@ function RunLoader({ id }: { id: number }) {
       );
     }
     return (
-      <RunSession
+      <RunWithCountdown
         key={runNumber}
         workout={snapshot}
         onRunAgain={() => {
@@ -86,6 +87,14 @@ function RunLoader({ id }: { id: number }) {
     return <NotFound title="Workout not found" backTo="/workouts" backLabel="Back to workouts" />;
   }
   return <LoadError what="this workout" onRetry={() => query.refetch()} retrying={query.isFetching} />;
+}
+
+/** "3, 2, 1, GO!" first, then the timed run. Remounted (so it counts down again) for each "Run again". */
+function RunWithCountdown({ workout, onRunAgain }: { workout: Workout; onRunAgain: () => void }) {
+  const [ready, setReady] = useState(false);
+  const [muted] = useState(readMuted);
+  if (!ready) return <GetReady workout={workout} muted={muted} onDone={() => setReady(true)} />;
+  return <RunSession workout={workout} onRunAgain={onRunAgain} />;
 }
 
 function readMuted() {
@@ -150,7 +159,7 @@ function RunSession({ workout, onRunAgain }: { workout: Workout; onRunAgain: () 
   const beep = useBeeper(muted);
   const phaseIndex = pos.done ? phases.length : pos.phaseIndex;
   const secondsLeft = pos.done ? 0 : displaySeconds(pos.remaining);
-  const lastPhaseCue = useRef(-1);
+  const lastPhaseCue = useRef(0); // phase 0's start was cued by GO! in the countdown
   const lastCountdownCue = useRef('');
   useEffect(() => {
     if (lastPhaseCue.current === phaseIndex) return;

@@ -22,6 +22,8 @@
   --color-muted: #75655a;
   --color-rest: #0f766e;
   --color-rest-soft: #ccfbf1;
+  /* Chart line/marks (validated: OKLCH L in band, >=3:1 on surface, both themes). */
+  --color-chart: #c2410c;
 
   --radius-card: 14px;
   --shadow-card: 0 1px 2px rgb(120 60 10 / 0.06), 0 4px 14px rgb(120 60 10 / 0.06);
@@ -40,6 +42,7 @@
     --color-muted: #a8a29e;
     --color-rest: #2dd4bf;
     --color-rest-soft: #042f2e;
+    --color-chart: #ea580c;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     --shadow-brand: 0 4px 14px rgb(0 0 0 / 0.4);
   }
@@ -58,5 +61,10 @@ body {
 
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes countdown-pop {
+  from { opacity: 0.3; transform: scale(1.4); }
   to { opacity: 1; transform: none; }
 }
