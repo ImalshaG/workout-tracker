@@ -1,4 +1,4 @@
-import { customType, index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { customType, index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
 /** TEXT column compared case-insensitively (affects unique indexes and ORDER BY). */
 export const DEFAULT_DURATION_SECONDS = 30;
@@ -86,3 +86,17 @@ export const workoutRuns = sqliteTable(
 
 export type ExerciseRow = typeof exercises.$inferSelect;
 export type WorkoutRow = typeof workouts.$inferSelect;
+
+/** Body measurements, at most one entry per calendar day ("YYYY-MM-DD" in the user's local time). */
+export const measurements = sqliteTable('measurements', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  day: text('day').notNull().unique(),
+  /** Kilograms; null when not measured that day. */
+  weightKg: real('weight_kg'),
+  /** Centimetres; null when not measured that day. */
+  waistCm: real('waist_cm'),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});
+
+export type MeasurementRow = typeof measurements.$inferSelect;

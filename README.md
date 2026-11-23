@@ -37,10 +37,13 @@ workouts, most recently done first, that jumps straight to the timer.
   (name + exercises picked from the library). Edit and Delete are in each card's ⋯ menu.
 - `/workouts/:id`: rename/delete the workout; add, remove and drag to reorder its exercises; set the rest between
   exercises and override any exercise's duration for this workout (↺ resets it to the exercise default).
-- `/workouts/:id/run`: runs the workout: each exercise for its duration, with the workout's rest between. Pause/resume (Space),
+- `/workouts/:id/run`: a **3, 2, 1, GO!** countdown (Space, Enter or **Skip countdown** jumps straight in), then runs the workout: each exercise for its duration, with the workout's rest between. Pause/resume (Space),
   skip (→), back (←), end. Beeps for the last 3s and on each change (can be muted); keeps the screen awake while running.
   Completed runs are saved to Your progress (ending early isn't).
 - `/exercises`: the exercise library with a search box; each exercise has a default duration (30s unless changed).
+- `/profile`: log your weight (kg) and waist (cm), one entry per day (blank = not measured). Shows the latest of each
+  with the change since your first entry, a chart per measurement (hover, or focus and use ←/→, to read values), and a
+  history table to edit or delete entries.
 
 ## API
 
@@ -58,6 +61,9 @@ workouts, most recently done first, that jumps straight to the timer.
 | `POST /api/runs` | `{ workoutId, startedAt }`, recorded as completed now, with a snapshot of the workout's name and exercises |
 | `GET /api/runs/days?tz=Area/City` | Distinct days (in that IANA time zone) with a completed run, for streaks |
 | `DELETE /api/runs/:id` | Removes a history entry |
+| `GET /api/measurements` | Body measurements, oldest day first |
+| `PUT /api/measurements/:day` | `{ weightKg?, waistCm? }` for a `YYYY-MM-DD` day (at least one; rounded to 0.1). Creates or replaces that day |
+| `DELETE /api/measurements/:day` | Removes that day's entry |
 
 Each exercise occurrence in a workout is an *entry* with its own id, so the same exercise can appear more than once
 and each occurrence can be moved or removed on its own.

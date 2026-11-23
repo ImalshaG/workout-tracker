@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { Layout } from './components/Layout';
 import { NotFound } from './components/NotFound';
 import { ExerciseLibrary } from './exercises/ExerciseLibrary';
+import { ProfilePage } from './profile/ProfilePage';
 import { ProgressPage } from './progress/ProgressPage';
 import { RunWorkoutPage } from './run/RunWorkoutPage';
 import { WorkoutDetailPage } from './workouts/WorkoutDetailPage';
@@ -16,6 +17,7 @@ export function App() {
         <Route path="workouts/:id" element={<WorkoutDetailPage />} />
         <Route path="workouts/:id/run" element={<RunWorkoutPage />} />
         <Route path="exercises" element={<ExerciseLibrary />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="calendar" element={<OldCalendarRedirect />} />
         <Route path="*" element={<NotFound />} />
       </Route>

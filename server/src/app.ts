@@ -4,6 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { Db } from './db/index.js';
 import { apiError } from './errors.js';
 import { exerciseRoutes } from './routes/exercises.js';
+import { measurementRoutes } from './routes/measurements.js';
 import { runRoutes } from './routes/runs.js';
 import { workoutRoutes } from './routes/workouts.js';
 
@@ -19,7 +20,8 @@ function buildApi(db: Db, now: () => number) {
   return new Hono()
     .route('/api/exercises', exerciseRoutes(db, now))
     .route('/api/workouts', workoutRoutes(db, now))
-    .route('/api/runs', runRoutes(db, now));
+    .route('/api/runs', runRoutes(db, now))
+    .route('/api/measurements', measurementRoutes(db, now));
 }
 
 /** Type of the API, for the typed Hono client in web/. */

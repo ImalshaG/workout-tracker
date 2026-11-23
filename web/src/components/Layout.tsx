@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
-import { CalendarDays, Dumbbell, Flame, ListChecks, Play, type LucideIcon } from 'lucide-react';
+import { CalendarDays, Dumbbell, Flame, ListChecks, Play, UserRound, type LucideIcon } from 'lucide-react';
 import { StartWorkoutDialog } from '../workouts/StartWorkoutDialog';
 import { buttonClass, focusRing } from './ui';
 
@@ -8,6 +8,7 @@ const NAV: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', label: 'Progress', icon: CalendarDays, end: true },
   { to: '/workouts', label: 'Workouts', icon: Dumbbell },
   { to: '/exercises', label: 'Exercises', icon: ListChecks },
+  { to: '/profile', label: 'Profile', icon: UserRound },
 ];
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
