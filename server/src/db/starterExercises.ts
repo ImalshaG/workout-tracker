@@ -200,6 +200,66 @@ export const STARTER_EXERCISES: StarterExercise[] = [
       'Lie on your back, press your lower back into the floor, and lift your shoulders and straight legs off the floor with arms reaching past your head. Hold the banana shape. Bend your knees or bring your arms forward to make it easier.',
     durationSeconds: 30,
   },
+  {
+    name: 'Abdominal crunches',
+    description:
+      'Lie on your back with knees bent, feet flat and hands lightly behind your head or crossed on your chest. Curl your head and shoulder blades off the floor by tightening your abs, pause, then lower slowly. Keep your chin off your chest and don’t pull on your neck.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Reverse crunches',
+    description:
+      'Lie on your back with arms by your sides and knees bent at 90 degrees above your hips. Use your lower abs to curl your hips off the floor and draw your knees toward your chest, then lower your hips slowly. Avoid swinging your legs for momentum.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Heel touches',
+    description:
+      'Lie on your back with knees bent and feet flat, a little wider than hip-width. Lift your shoulders slightly off the floor and crunch sideways to tap your right heel with your right hand, then your left heel with your left hand. Keep your shoulders lifted throughout.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Bicycle kicks',
+    description:
+      'Lie on your back with hands under your hips and shoulders relaxed on the floor. Lift your legs and pedal them in a slow, controlled cycling motion, fully extending each leg as the other bends. Keep your lower back pressed into the floor.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Vertical leg crunches',
+    description:
+      'Lie on your back with legs extended straight up toward the ceiling, ankles crossed or together. Reach your hands toward your toes, curling your shoulders off the floor, then lower with control. Keep your legs still and vertical.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Single leg V-ups',
+    description:
+      'Lie on your back with legs straight and arms overhead. Lift one straight leg while curling your torso up to reach both hands toward that foot, then lower and switch legs. Keep the other leg straight and just off or resting on the floor.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'V-sit hold',
+    description:
+      'Sit on the floor, lean back slightly with a long spine and lift your legs so your body forms a V, balancing on your sitting bones. Reach your arms forward and hold. Bend your knees to make it easier.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Plank with hip twists',
+    description:
+      'From a forearm plank, rotate your hips to lower one hip toward the floor, return through centre, then dip the other side. Keep your shoulders over your elbows and move with control, not momentum.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Standing pike crunches',
+    description:
+      'Stand tall with arms overhead. Kick one straight leg up in front of you while bringing the opposite hand down to meet your toes, crunching your abs. Return to standing and alternate sides. Only kick as high as you can keep the leg straight.',
+    durationSeconds: 30,
+  },
+  {
+    name: 'Standing bicycle crunches',
+    description:
+      'Stand with feet hip-width apart and hands lightly behind your head. Lift one knee toward your chest while twisting to bring the opposite elbow toward it, then return and alternate sides. Keep your chest up and stand on a slightly bent supporting knee.',
+    durationSeconds: 30,
+  },
 
   // Cool-down and mobility
   {
@@ -237,6 +297,18 @@ export const STARTER_EXERCISES: StarterExercise[] = [
     description:
       'Kneel on one knee with the other foot flat in front. Tuck your pelvis, squeeze the glute of the kneeling leg and shift your hips gently forward until you feel a stretch at the front of the hip. Switch sides halfway through.',
     durationSeconds: 40,
+  },
+  {
+    name: 'Pigeon stretch (left)',
+    description:
+      'From hands and knees, bring your left knee forward behind your left wrist with the shin angled across your body, and slide your right leg straight back. Square your hips, then stay upright or fold forward over the front leg. Ease off if you feel any pain in the knee.',
+    durationSeconds: 45,
+  },
+  {
+    name: 'Pigeon stretch (right)',
+    description:
+      'From hands and knees, bring your right knee forward behind your right wrist with the shin angled across your body, and slide your left leg straight back. Square your hips, then stay upright or fold forward over the front leg. Ease off if you feel any pain in the knee.',
+    durationSeconds: 45,
   },
 ];
 
