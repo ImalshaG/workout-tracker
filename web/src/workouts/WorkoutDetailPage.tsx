@@ -246,7 +246,6 @@ function WorkoutDetail({ id }: { id: number }) {
               items={workout.exercises.map((e) => ({
                 key: e.id,
                 name: e.name,
-                description: e.description,
                 duration: { seconds: e.durationSeconds, defaultSeconds: e.defaultSeconds, custom: e.overrideSeconds !== null },
               }))}
               onDurationChange={(entryId, seconds) => {

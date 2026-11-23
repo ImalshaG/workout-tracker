@@ -26,7 +26,6 @@ export interface SortableItem {
   /** Stable, non-zero key (dnd-kit treats 0 as "no id"). */
   key: number;
   name: string;
-  description: string | null;
   /** Effective duration, the exercise default, and whether this entry overrides it. */
   duration?: { seconds: number; defaultSeconds: number; custom: boolean };
 }
@@ -148,7 +147,7 @@ function SortableRow({
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={
-        'relative flex items-start gap-3 rounded-xl border border-line bg-surface p-3 shadow-xs ' +
+        'relative flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 shadow-xs ' +
         (isDragging ? 'z-10 shadow-lg ring-2 ring-brand/40' : '')
       }
       data-entry-key={item.key}
@@ -161,19 +160,14 @@ function SortableRow({
         aria-label={`Reorder ${item.name}, position ${index + 1}`}
         title="Drag to reorder"
         disabled={dragDisabled}
-        className={`mt-0.5 cursor-grab touch-none rounded-md p-1 text-muted hover:bg-sunken hover:text-ink active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+        className={`cursor-grab touch-none rounded-md p-1 text-muted hover:bg-sunken hover:text-ink active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
       >
         <GripVertical className="size-4" aria-hidden="true" />
       </button>
-      <span className="mt-0.5 w-6 shrink-0 text-right text-sm text-muted tabular-nums" aria-hidden="true">
+      <span className="w-6 shrink-0 text-right text-sm text-muted tabular-nums" aria-hidden="true">
         {index + 1}.
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="font-semibold break-words">{item.name}</p>
-        {item.description && (
-          <p className="mt-1 text-sm whitespace-pre-line break-words text-muted">{item.description}</p>
-        )}
-      </div>
+      <p className="min-w-0 flex-1 font-semibold break-words">{item.name}</p>
       {item.duration && onDurationChange && (
         <div className="flex shrink-0 items-center gap-1" data-testid="entry-duration">
           <InlineSeconds

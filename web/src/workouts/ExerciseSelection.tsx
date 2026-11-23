@@ -1,9 +1,10 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { exerciseKeys, listExercises, type Exercise } from '../api/exercises';
-import { Plus } from 'lucide-react';
-import { Badge, Button, LoadError, StatusLine } from '../components/ui';
+import { Plus, Search } from 'lucide-react';
+import { Badge, Button, inputClass, LoadError, StatusLine } from '../components/ui';
+import { filterByName } from '../exercises/filter';
 import { formatShortDuration } from '../time';
 import { SortableExerciseList } from './SortableExerciseList';
 
@@ -53,7 +54,6 @@ export function ExerciseSelection({ selected, onChange, selectedLabel, emptyHint
             items={selected.map((s) => ({
               key: s.key,
               name: s.exercise.name,
-              description: s.exercise.description,
               duration: {
                 seconds: effectiveSeconds(s),
                 defaultSeconds: s.exercise.durationSeconds,
@@ -78,6 +78,8 @@ export function ExerciseSelection({ selected, onChange, selectedLabel, emptyHint
 
 function ExercisePicker({ counts, onAdd }: { counts: Map<number, number>; onAdd: (exercise: Exercise) => void }) {
   const query = useQuery({ queryKey: exerciseKeys.all, queryFn: listExercises });
+  const [search, setSearch] = useState('');
+  const shown = query.data ? filterByName(query.data, search) : [];
 
   return (
     <section aria-label="Exercise library">
@@ -95,30 +97,57 @@ function ExercisePicker({ counts, onAdd }: { counts: Map<number, number>; onAdd:
           first.
         </p>
       ) : (
-        <ul className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded-xl border border-line">
-          {query.data.map((exercise) => {
-            const count = counts.get(exercise.id) ?? 0;
-            return (
-              <li key={exercise.id} className="flex items-center gap-3 px-3 py-2">
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm break-words">
-                    <span className="font-medium">{exercise.name}</span>{' '}
-                    <span className="text-xs text-muted tabular-nums">{formatShortDuration(exercise.durationSeconds)}</span>
-                  </p>
-                  {exercise.description && (
-                    <p className="truncate text-xs text-muted">{exercise.description}</p>
-                  )}
-                </div>
-                {count > 0 && (
-                  <Badge>Added{count > 1 ? ` ×${count}` : ''}</Badge>
-                )}
-                <Button size="sm" icon={Plus} onClick={() => onAdd(exercise)} aria-label={`Add ${exercise.name}`}>
-                  {count > 0 ? 'Add again' : 'Add'}
-                </Button>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <div className="relative mt-2">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search exercise library"
+              placeholder="Search exercises"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                // Escape clears a non-empty search instead of closing the dialog.
+                if (e.key === 'Escape' && search) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setSearch('');
+                }
+              }}
+              className={inputClass + ' pl-9'}
+            />
+          </div>
+          {shown.length === 0 ? (
+            <p className="mt-2 rounded-xl border border-dashed border-line px-3 py-4 text-center text-sm text-muted" role="status">
+              No exercises match “{search.trim()}”.
+            </p>
+          ) : (
+            <ul className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded-xl border border-line">
+              {shown.map((exercise) => {
+                const count = counts.get(exercise.id) ?? 0;
+                return (
+                  <li key={exercise.id} className="flex items-center gap-3 px-3 py-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm break-words">
+                        <span className="font-medium">{exercise.name}</span>{' '}
+                        <span className="text-xs text-muted tabular-nums">{formatShortDuration(exercise.durationSeconds)}</span>
+                      </p>
+                      {exercise.description && (
+                        <p className="truncate text-xs text-muted">{exercise.description}</p>
+                      )}
+                    </div>
+                    {count > 0 && (
+                      <Badge>Added{count > 1 ? ` ×${count}` : ''}</Badge>
+                    )}
+                    <Button size="sm" icon={Plus} onClick={() => onAdd(exercise)} aria-label={`Add ${exercise.name}`}>
+                      {count > 0 ? 'Add again' : 'Add'}
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
       )}
     </section>
   );
